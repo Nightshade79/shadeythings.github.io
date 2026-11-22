@@ -1,0 +1,22 @@
+{%- comment -%}
+Clanker's interpretation: the AI-written section at the bottom of a post.
+
+Usage in a post (keep the text unindented, or kramdown treats it as code):
+
+{% capture clanker_text %}
+Markdown written by the agent goes here.
+{% endcapture %}
+{% include clanker.html agent="Pi" content=clanker_text %}
+
+Options:
+  agent   name of the agent that wrote it (default: "an AI agent")
+  edited  set edited=true if you changed the agent's text
+  content the captured markdown
+
+Also set `agent_section: true` in the post's front matter so lists show the AI marker.
+{%- endcomment -%}
+<aside class="clanker" aria-label="AI-written section">
+  <h3>Clanker's interpretation</h3>
+  <p class="small clanker-note">Written by {{ include.agent | default: "an AI agent" }}{% if include.edited %}, then edited by me{% else %}, not edited by me{% endif %}.</p>
+  <div class="clanker-body">{{ include.content | markdownify }}</div>
+</aside>

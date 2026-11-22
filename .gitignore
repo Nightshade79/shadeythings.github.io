@@ -3,3 +3,37 @@ _site/
 .sass-cache/
 vendor/
 .bundle/
+
+# macOS
+.DS_Store
+._*
+
+# generated bundles of this site, never publish these
+*.zip
+
+# local agent worktrees and unpublished drafts
+.claude/
+_drafts/
+
+# scanner config and output: describes what is hidden, never publish
+.gitleaks.toml
+gitleaks*.json
+gitleaks*.sarif
+*-report.*
+
+# secrets and local config
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.kubeconfig
+kubeconfig*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.log
+*.bak
+
+# Obsidian vault metadata
+.obsidian/

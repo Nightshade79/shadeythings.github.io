@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.url != '/' %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  <link rel="stylesheet" href="{{ '/assets/css/diagrams.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% feed_meta %}
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="top">
       <a href="{{ '/' | relative_url }}" class="logo">SHADEYTHINGS<span class="sep">/</span>LAB</a>
@@ -16,15 +18,19 @@
         <a href="{{ '/' | relative_url }}">Home</a>
         <a href="{{ '/posts/' | relative_url }}">Blog</a>
         <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/hardware/' | relative_url }}">Hardware</a>
         <a href="{{ '/feed.xml' | relative_url }}">Subscribe</a>
         <button id="theme-toggle" type="button" aria-pressed="false">Plain mode</button>
       </nav>
     </header>
 
+    <main id="main">
     {{ content }}
+    </main>
 
     <footer>
       <p>&copy; {{ 'now' | date: '%Y' }} shadeythings &bull; Visits (this browser): <span class="counter" id="visit-counter">0001337</span></p>
+      <p class="small">Personal notes from my own lab, not a support desk. Your mileage may vary.</p>
       <p class="small">Built with Jekyll.</p>
     </footer>
   </div>

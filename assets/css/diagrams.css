@@ -1,0 +1,82 @@
+/* Diagrams: inline SVG figures that follow the HUD skin and Plain mode.
+   Used by the hardware page and anything else that wants a picture.
+   Palette lives on .diagram as --d-* variables, so Plain mode only has to
+   swap the variables and every shape follows. */
+
+/* On narrow screens the figure scrolls sideways instead of shrinking the
+   text to nothing. */
+.diagram { overflow-x: auto; }
+.diagram svg { min-width: 540px; }
+/* Grid items default to min-width:auto, which would let the SVG's min-width
+   stretch the whole column instead of scrolling inside the figure. */
+.cols > .right { min-width: 0; }
+
+.diagram {
+  --d-bg: var(--deep);
+  --d-band: rgba(127, 233, 255, 0.07);
+  --d-band-line: rgba(127, 233, 255, 0.38);
+  --d-node: #0d3a6b;
+  --d-node-line: var(--frame);
+  --d-ink: var(--ink);
+  --d-dim: #9fcfe0;
+  --d-accent: var(--cyan);
+  --d-ok: var(--green);
+  --d-warn: var(--yellow);
+  --d-bad: var(--red);
+  margin: 14px 12px;
+  padding: 0;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--d-bg);
+  border: 1px solid #1e5f86;
+}
+.diagram figcaption { margin-top: 6px; }
+
+/* Shapes */
+.diagram .d-band { fill: var(--d-band); stroke: var(--d-band-line); stroke-width: 1; stroke-dasharray: 3 4; }
+.diagram .d-node { fill: var(--d-node); stroke: var(--d-node-line); stroke-width: 1.5; }
+.diagram .d-node-gpu { stroke: var(--d-warn); }
+.diagram .d-node-store { stroke: var(--d-ok); }
+.diagram .d-node-soft { fill: none; stroke: var(--d-dim); stroke-width: 1; stroke-dasharray: 4 3; }
+.diagram .d-vm { fill: var(--d-bg); stroke: var(--d-accent); stroke-width: 1; }
+.diagram .d-osd { fill: var(--d-bg); stroke: var(--d-warn); stroke-width: 1; }
+
+/* Links */
+.diagram .d-line { fill: none; stroke: var(--d-accent); stroke-width: 2; }
+.diagram .d-line-10g { fill: none; stroke: var(--d-ok); stroke-width: 3.5; }
+.diagram .d-line-1g { fill: none; stroke: var(--d-dim); stroke-width: 1.5; }
+.diagram .d-line-ceph { fill: none; stroke: var(--d-warn); stroke-width: 2; stroke-dasharray: 6 4; }
+.diagram .d-line-wan { fill: none; stroke: var(--d-bad); stroke-width: 2; stroke-dasharray: 2 4; }
+
+/* Text */
+.diagram text { fill: var(--d-ink); font-size: 12px; }
+.diagram .d-h { font-size: 13px; font-weight: bold; }
+.diagram .d-s { font-size: 10.5px; fill: var(--d-dim); }
+.diagram .d-label { font-size: 10.5px; font-weight: bold; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--d-warn); }
+.diagram .d-key-ok { fill: var(--d-ok); }
+.diagram .d-key-warn { fill: var(--d-warn); }
+.diagram .d-key-accent { fill: var(--d-accent); }
+.diagram .d-mid { text-anchor: middle; }
+.diagram .d-end { text-anchor: end; }
+
+/* Legend swatches use the same classes as the lines they describe */
+.diagram .d-swatch { stroke-linecap: butt; }
+
+/* Plain mode */
+body.plain .diagram {
+  --d-bg: #f6f8fa;
+  --d-band: rgba(10, 88, 202, 0.05);
+  --d-band-line: rgba(10, 88, 202, 0.35);
+  --d-node: #ffffff;
+  --d-node-line: #57606a;
+  --d-ink: #1c1c1c;
+  --d-dim: #57606a;
+  --d-accent: #0a58ca;
+  --d-ok: #198754;
+  --d-warn: #8a6d00;
+  --d-bad: #b02a37;
+}
+body.plain .diagram svg { border: 1px solid #d0d7de; }

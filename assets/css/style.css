@@ -191,7 +191,7 @@ table.details th, table.details td { padding: 3px 4px; border-bottom: 1px solid 
 table.details th { color: var(--cyan); white-space: nowrap; width: 1%; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
 
 .meters { margin-top: 10px; margin-bottom: 6px; }
-.meter-row { display: grid; grid-template-columns: 82px 1fr 40px; gap: 6px; align-items: center; margin-bottom: 5px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.meter-row { display: grid; grid-template-columns: 104px 1fr 40px; gap: 6px; align-items: center; margin-bottom: 5px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .meter { height: 12px; background: #021626; border: 1px solid var(--frame); }
 .meter i { display: block; height: 100%; background: linear-gradient(90deg, #1fa85a, var(--green)); }
 .meter.warn i { background: linear-gradient(90deg, #c2392d, var(--red)); }
@@ -322,3 +322,85 @@ body.plain .box pre { color: #111; background: #f6f8fa; border: 1px solid #d0d7d
 body.plain .box code { color: #b02a37; }
 body.plain .counter { color: #111; background: #eaeef2; border: 1px solid #c9d1d9; }
 body.plain .ver { color: #8b949e; }
+
+/* ---- Additions: skip link, hero, entry chips, Clanker section ---- */
+
+/* Skip link: hidden until focused by keyboard */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 8px 14px;
+  font-weight: bold;
+  color: #000;
+  background: #fff;
+}
+.skip:focus { left: 8px; top: 8px; }
+
+/* Hero */
+.hero {
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  background: rgba(3, 26, 51, 0.78);
+  border: 1px solid var(--frame);
+  border-left: 4px solid var(--green);
+}
+.hero-label {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.hero h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: 0.04em; color: #eaffff; }
+.hero p { margin: 0 0 10px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+.btn {
+  display: inline-block;
+  padding: 5px 16px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #e6fbff;
+  background: rgba(98, 199, 230, 0.32);
+  border: 1px solid rgba(190, 240, 255, 0.4);
+}
+.btn:visited { color: #e6fbff; }
+.btn:hover { color: #fff; text-shadow: none; background: rgba(127, 233, 255, 0.5); }
+
+/* Entry chips (tags, AI marker). Not .tag: that one is the ONLINE badge. */
+.chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.chip {
+  padding: 0 6px;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: var(--deep);
+  border: 1px solid var(--frame);
+}
+.chip-ai { color: var(--yellow); border-color: var(--yellow); }
+
+/* Clanker's interpretation (AI-written section at the bottom of a post) */
+.clanker {
+  margin: 16px 12px;
+  padding: 0 0 8px;
+  background: var(--deep);
+  border: 1px dashed var(--yellow);
+}
+.clanker > h3 { margin: 0 0 6px; padding: 4px 10px; color: #02112b; background: var(--yellow); }
+.clanker .clanker-note { margin: 0 10px 6px; }
+.clanker .clanker-body { margin: 0 10px; }
+
+body.plain .skip { background: #fff; }
+body.plain .hero { background: #fff; border: 1px solid #d0d7de; border-left: 4px solid #198754; }
+body.plain .hero h1 { color: #111; }
+body.plain .hero-label { color: #198754; }
+body.plain .btn, body.plain .btn:visited { color: #111; background: #eaeef2; border: 1px solid #c9d1d9; }
+body.plain .chip { color: #0a58ca; background: #f6f8fa; border: 1px solid #c9d1d9; }
+body.plain .chip-ai { color: #8a6d00; border-color: #b58900; }
+body.plain .clanker { background: #fffbe6; border: 1px dashed #b58900; }
+body.plain .clanker > h3 { color: #111; background: #f5e6a3; }

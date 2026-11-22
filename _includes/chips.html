@@ -1,0 +1,12 @@
+{%- comment -%}
+Renders tag chips plus an "AI section" marker for a post or page.
+Usage: {% include chips.html post=post %}   (or post=page inside the post layout)
+Set `agent_section: true` in a post's front matter to show the marker.
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- if p.tags.size > 0 or p.agent_section -%}
+<span class="chips">
+  {%- for t in p.tags -%}<span class="chip">{{ t }}</span>{%- endfor -%}
+  {%- if p.agent_section -%}<span class="chip chip-ai" title="Includes an AI-written section">AI section</span>{%- endif -%}
+</span>
+{%- endif -%}

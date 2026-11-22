@@ -1,0 +1,41 @@
+<figure class="diagram">
+<svg viewBox="0 0 680 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hw-pwr-t hw-pwr-d">
+<title id="hw-pwr-t">What is plugged into which UPS</title>
+<desc id="hw-pwr-d">Wall power feeds two UPSes and one unprotected connection. A CyberPower online rack UPS powers the three hypervisors, the UniFi gateway, both Arista switches and the TrueNAS machine. An APC Back-UPS powers the smaller things: the Synology NAS and the Plex host. The two GPU workers are on plain mains because they draw more than either UPS can carry.</desc>
+<rect class="d-band" x="8" y="8" width="664" height="302" rx="4"/>
+<rect class="d-node" x="20" y="118" width="96" height="74" rx="4"/>
+<text class="d-h d-mid" x="68" y="150">Wall</text>
+<text class="d-h d-mid" x="68" y="167">power</text>
+<path class="d-line" d="M116 155 H128 M128 62 V262 M128 62 H146 M128 154 H146 M128 262 H146"/>
+<rect class="d-node d-node-store" x="146" y="20" width="222" height="84" rx="4"/>
+<text class="d-h" x="158" y="42">CyberPower OLS1000ERT2UA</text>
+<text class="d-s" x="158" y="58">1000 VA · 900 W</text>
+<text class="d-s" x="158" y="72">online double-conversion</text>
+<text class="d-s" x="158" y="86">2U rack-mount</text>
+<path class="d-line" d="M368 62 H388"/>
+<rect class="d-node" x="388" y="20" width="276" height="84" rx="4"/>
+<text class="d-t" x="400" y="42">3× Minisforum MS-A2 hypervisors</text>
+<text class="d-t" x="400" y="60">UniFi Dream Machine Pro</text>
+<text class="d-t" x="400" y="78">2× Arista switches</text>
+<text class="d-t" x="400" y="96">TrueNAS node</text>
+<rect class="d-node d-node-store" x="146" y="112" width="222" height="84" rx="4"/>
+<text class="d-h" x="158" y="134">APC BX950MI-AZ</text>
+<text class="d-s" x="158" y="150">950 VA · 520 W</text>
+<text class="d-s" x="158" y="164">line-interactive</text>
+<text class="d-s" x="158" y="178">tower</text>
+<path class="d-line" d="M368 154 H388"/>
+<rect class="d-node" x="388" y="112" width="276" height="84" rx="4"/>
+<text class="d-t" x="400" y="140">Synology NAS</text>
+<text class="d-t" x="400" y="164">Plex host (Dell OptiPlex)</text>
+<rect class="d-node-soft" x="146" y="204" width="222" height="96" rx="4"/>
+<text class="d-h" x="158" y="226">No UPS</text>
+<text class="d-s" x="158" y="242">straight to mains</text>
+<path class="d-line-wan" d="M368 262 H388"/>
+<rect class="d-node d-node-gpu" x="388" y="204" width="276" height="96" rx="4"/>
+<text class="d-t" x="400" y="226">GPU worker A</text>
+<text class="d-t" x="400" y="244">GPU worker B</text>
+<text class="d-s" x="400" y="266">They pull more than either UPS can carry,</text>
+<text class="d-s" x="400" y="280">so for now they take their chances.</text>
+</svg>
+<figcaption class="small">What is plugged into what. Dotted red means no protection.</figcaption>
+</figure>

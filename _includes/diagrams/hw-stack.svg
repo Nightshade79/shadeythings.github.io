@@ -1,0 +1,103 @@
+<figure class="diagram">
+<svg viewBox="0 0 680 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hw-stk-t hw-stk-d">
+<title id="hw-stk-t">The lab as a stack of layers</title>
+<desc id="hw-stk-d">Six layers from top to bottom. Workloads run on Kubernetes. Kubernetes nodes are virtual machines on Proxmox plus two bare metal GPU workers. Those sit on physical compute and storage hardware: three mini PCs, two GPU boxes and two NAS machines. All of it connects through the network layer of a UniFi gateway and two Arista switches, and is powered by two UPSes: a CyberPower online rack unit for the big machines and an APC for the small ones, with the GPU workers on plain mains.</desc>
+<rect class="d-band" x="8" y="8" width="150" height="68" rx="4"/>
+<text class="d-label" x="20" y="30">Workloads</text>
+<text class="d-s" x="20" y="46">the messy part</text>
+<text class="d-s" x="20" y="60">~108 apps</text>
+<rect class="d-node" x="168" y="8" width="164" height="68" rx="4"/>
+<text class="d-h" x="178" y="30">Projects</text>
+<text class="d-s" x="178" y="46">Doom RL bot · MUD engine</text>
+<text class="d-s" x="178" y="60">AI-Ops · AI patching</text>
+<rect class="d-node" x="340" y="8" width="164" height="68" rx="4"/>
+<text class="d-h" x="350" y="30">Platform</text>
+<text class="d-s" x="350" y="46">GitLab · NetBox</text>
+<text class="d-s" x="350" y="60">Argo CD · monitoring</text>
+<rect class="d-node" x="512" y="8" width="160" height="68" rx="4"/>
+<text class="d-h" x="522" y="30">Everything else</text>
+<text class="d-s" x="522" y="46">and the Renovate MRs</text>
+<text class="d-s" x="522" y="60">that come with it</text>
+<rect class="d-band" x="8" y="84" width="150" height="68" rx="4"/>
+<text class="d-label" x="20" y="106">Kubernetes</text>
+<text class="d-s" x="20" y="122">where everything lives</text>
+<text class="d-s" x="20" y="136">v1.35 · Rocky Linux 10</text>
+<rect class="d-vm" x="168" y="84" width="164" height="68" rx="4"/>
+<text class="d-h" x="178" y="106">Control plane ×3</text>
+<text class="d-s" x="178" y="122">VMs, one per hypervisor</text>
+<text class="d-s" x="178" y="136">2 vCPU · 8 GB each</text>
+<rect class="d-vm" x="340" y="84" width="164" height="68" rx="4"/>
+<text class="d-h" x="350" y="106">Workers ×3</text>
+<text class="d-s" x="350" y="122">VMs, one per hypervisor</text>
+<text class="d-s" x="350" y="136">27 vCPU · 42 GB each</text>
+<rect class="d-node d-node-gpu" x="512" y="84" width="160" height="68" rx="4"/>
+<text class="d-h" x="522" y="106">GPU workers ×2</text>
+<text class="d-s" x="522" y="122">bare metal</text>
+<text class="d-s" x="522" y="136">4 GPUs · 52 GB VRAM</text>
+<rect class="d-band" x="8" y="160" width="150" height="68" rx="4"/>
+<text class="d-label" x="20" y="182">Virtualization</text>
+<text class="d-s" x="20" y="198">runs the VMs</text>
+<text class="d-s" x="20" y="212">and the Ceph</text>
+<rect class="d-node" x="168" y="160" width="164" height="68" rx="4"/>
+<text class="d-h" x="178" y="182">Proxmox VE 9.2</text>
+<text class="d-s" x="178" y="198">3-node cluster</text>
+<text class="d-s" x="178" y="212">VMs built with Terraform</text>
+<rect class="d-osd" x="340" y="160" width="164" height="68" rx="4"/>
+<text class="d-h" x="350" y="182">Ceph</text>
+<text class="d-s" x="350" y="198">6 NVMe OSDs · ~6 TB usable</text>
+<text class="d-s" x="350" y="212">3× replicated, via Rook</text>
+<rect class="d-node-soft" x="512" y="160" width="160" height="68" rx="4"/>
+<text class="d-h" x="522" y="182">No hypervisor</text>
+<text class="d-s" x="522" y="198">GPU workers and the NAS</text>
+<text class="d-s" x="522" y="212">run on the bare metal</text>
+<rect class="d-band" x="8" y="236" width="150" height="68" rx="4"/>
+<text class="d-label" x="20" y="258">Compute</text>
+<text class="d-s" x="20" y="274">the heat makers</text>
+<text class="d-s" x="20" y="288">and bit holders</text>
+<rect class="d-node" x="168" y="236" width="164" height="68" rx="4"/>
+<text class="d-h" x="178" y="258">3 mini-PC hypervisors</text>
+<text class="d-s" x="178" y="274">MS-A2 · Ryzen 9 9955HX</text>
+<text class="d-s" x="178" y="288">16c/32t · 64 GB each</text>
+<rect class="d-node d-node-gpu" x="340" y="236" width="164" height="68" rx="4"/>
+<text class="d-h" x="350" y="258">2 GPU boxes</text>
+<text class="d-s" x="350" y="274">3× RTX 3060 12 GB</text>
+<text class="d-s" x="350" y="288">1× RTX 5060 Ti 16 GB</text>
+<rect class="d-node d-node-store" x="512" y="236" width="160" height="68" rx="4"/>
+<text class="d-h" x="522" y="258">2 NAS boxes</text>
+<text class="d-s" x="522" y="274">TrueNAS · 8× 20 TB RAIDZ2</text>
+<text class="d-s" x="522" y="288">DS920+ · 4x 16TB </text>
+<rect class="d-band" x="8" y="312" width="150" height="68" rx="4"/>
+<text class="d-label" x="20" y="334">Network</text>
+<text class="d-s" x="20" y="350">the wires</text>
+<text class="d-s" x="20" y="364">~13 VLANs</text>
+<rect class="d-node" x="168" y="312" width="164" height="68" rx="4"/>
+<text class="d-h" x="178" y="334">UDM Pro</text>
+<text class="d-s" x="178" y="350">router · firewall · VPN</text>
+<text class="d-s" x="178" y="364">UniFi PoE switches + APs</text>
+<rect class="d-node d-node-store" x="340" y="312" width="164" height="68" rx="4"/>
+<text class="d-h" x="350" y="334">Arista 7150S</text>
+<text class="d-s" x="350" y="350">10G core</text>
+<text class="d-s" x="350" y="364">24× SFP+</text>
+<rect class="d-node" x="512" y="312" width="160" height="68" rx="4"/>
+<text class="d-h" x="522" y="334">Arista 7010T</text>
+<text class="d-s" x="522" y="350">1G access</text>
+<text class="d-s" x="522" y="364">48× 1G + 4× 10G</text>
+<rect class="d-band" x="8" y="388" width="150" height="68" rx="4"/>
+<text class="d-label" x="20" y="410">Power</text>
+<text class="d-s" x="20" y="426">two UPSes</text>
+<text class="d-s" x="20" y="440">and a gap</text>
+<rect class="d-node d-node-store" x="168" y="388" width="164" height="68" rx="4"/>
+<text class="d-h" x="178" y="410">CyberPower OLS1000</text>
+<text class="d-s" x="178" y="426">1000 VA online, 2U rack</text>
+<text class="d-s" x="178" y="440">minis, network, TrueNAS</text>
+<rect class="d-node d-node-store" x="340" y="388" width="164" height="68" rx="4"/>
+<text class="d-h" x="350" y="410">APC BX950MI-AZ</text>
+<text class="d-s" x="350" y="426">950 VA line-interactive</text>
+<text class="d-s" x="350" y="440">Synology + Plex host</text>
+<rect class="d-node-soft" x="512" y="388" width="160" height="68" rx="4"/>
+<text class="d-h" x="522" y="410">No UPS</text>
+<text class="d-s" x="522" y="426">the GPU workers</text>
+<text class="d-s" x="522" y="440">too hungry for either</text>
+</svg>
+<figcaption class="small">The whole lab as a stack. When something breaks, the first question is always which layer it broke in.</figcaption>
+</figure>

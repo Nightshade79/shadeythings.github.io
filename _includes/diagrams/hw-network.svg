@@ -1,0 +1,67 @@
+<figure class="diagram">
+<svg viewBox="0 0 680 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hw-net-t hw-net-d">
+<title id="hw-net-t">Network layout</title>
+<desc id="hw-net-d">The internet connects to a UniFi Dream Machine Pro, which links at 10 gigabit to an Arista 7150S core switch. The core switch feeds three hypervisors and one GPU worker over 10 gigabit trunks, each with a separate dashed Ceph link, plus the TrueNAS machine on 10 gigabit. A 10 gigabit link aggregation joins the core to an Arista 7010T gigabit access switch, which serves the second GPU worker, a Plex host, an older Synology NAS and two UniFi switches with their access points.</desc>
+<rect class="d-band" x="8" y="8" width="664" height="474" rx="4"/>
+<rect class="d-node" x="250" y="16" width="180" height="26" rx="13"/>
+<text class="d-h d-mid" x="340" y="34">Internet</text>
+<path class="d-line-wan" d="M340 42 V66"/>
+<rect class="d-node" x="205" y="66" width="270" height="50" rx="4"/>
+<text class="d-h d-mid" x="340" y="87">UniFi Dream Machine Pro</text>
+<text class="d-s d-mid" x="340" y="104">router · firewall · WireGuard · ~13 VLANs</text>
+<path class="d-line-10g" d="M290 116 V138 H175 V160"/>
+<text class="d-s" x="184" y="140">10G</text>
+<rect class="d-node d-node-store" x="40" y="160" width="270" height="50" rx="4"/>
+<text class="d-h d-mid" x="175" y="181">Arista 7150S</text>
+<text class="d-s d-mid" x="175" y="198">core · 24× SFP+ · 10G</text>
+<rect class="d-node" x="390" y="160" width="250" height="50" rx="4"/>
+<text class="d-h d-mid" x="515" y="181">Arista 7010T</text>
+<text class="d-s d-mid" x="515" y="198">access · 48× 1G + 4× 10G</text>
+<path class="d-line-10g" d="M310 185 H390"/>
+<text class="d-s d-mid" x="350" y="177">10G LAG</text>
+<path class="d-line-10g" d="M62 210 V438"/>
+<path class="d-line-ceph" d="M80 210 V396"/>
+<path class="d-line-10g" d="M62 240 H100 M62 288 H100 M62 336 H100 M62 384 H100 M62 438 H100"/>
+<path class="d-line-ceph" d="M80 252 H100 M80 300 H100 M80 348 H100 M80 396 H100"/>
+<rect class="d-node" x="100" y="226" width="210" height="40" rx="4"/>
+<text class="d-h" x="110" y="243">Hypervisor 1</text>
+<text class="d-s" x="110" y="258">MS-A2 · Ryzen 9 9955HX · 64 GB</text>
+<rect class="d-node" x="100" y="274" width="210" height="40" rx="4"/>
+<text class="d-h" x="110" y="291">Hypervisor 2</text>
+<text class="d-s" x="110" y="306">MS-A2 · Ryzen 9 9955HX · 64 GB</text>
+<rect class="d-node" x="100" y="322" width="210" height="40" rx="4"/>
+<text class="d-h" x="110" y="339">Hypervisor 3</text>
+<text class="d-s" x="110" y="354">MS-A2 · Ryzen 9 9955HX · 64 GB</text>
+<rect class="d-node d-node-gpu" x="100" y="370" width="210" height="40" rx="4"/>
+<text class="d-h" x="110" y="387">GPU worker A</text>
+<text class="d-s" x="110" y="402">bare metal · 2× RTX 3060</text>
+<rect class="d-node d-node-store" x="100" y="418" width="210" height="40" rx="4"/>
+<text class="d-h" x="110" y="435">NAS (TrueNAS)</text>
+<text class="d-s" x="110" y="450">Ryzen 5 8600G · 8× 20 TB RAIDZ2</text>
+<path class="d-line-1g" d="M412 210 V396"/>
+<path class="d-line-1g" d="M412 246 H430 M412 294 H430 M412 342 H430 M412 396 H430"/>
+<rect class="d-node d-node-gpu" x="430" y="226" width="210" height="40" rx="4"/>
+<text class="d-h" x="440" y="243">GPU worker B</text>
+<text class="d-s" x="440" y="258">bare metal · RTX 5060 Ti + RTX 3060</text>
+<rect class="d-node" x="430" y="274" width="210" height="40" rx="4"/>
+<text class="d-h" x="440" y="291">Plex host</text>
+<text class="d-s" x="440" y="306">Dell OptiPlex · standalone Docker</text>
+<rect class="d-node d-node-store" x="430" y="322" width="210" height="40" rx="4"/>
+<text class="d-h" x="440" y="339">Synology NAS</text>
+<text class="d-s" x="440" y="354">the older NAS</text>
+<rect class="d-node" x="430" y="370" width="210" height="52" rx="4"/>
+<text class="d-h" x="440" y="388">2× UniFi 8-port PoE switches</text>
+<text class="d-s" x="440" y="403">feeding a U6 Lite and a</text>
+<text class="d-s" x="440" y="415">UAP-AC-Lite access point</text>
+<text class="d-label" x="430" y="444">Key</text>
+<path class="d-line-10g d-swatch" d="M430 458 H462"/>
+<text class="d-s" x="470" y="462">10G</text>
+<path class="d-line-1g d-swatch" d="M520 458 H552"/>
+<text class="d-s" x="560" y="462">1G</text>
+<path class="d-line-ceph d-swatch" d="M430 474 H462"/>
+<text class="d-s" x="470" y="478">Ceph-only VLAN</text>
+<path class="d-line-wan d-swatch" d="M560 474 H592"/>
+<text class="d-s" x="600" y="478">WAN</text>
+</svg>
+<figcaption class="small">Network layout. GPU worker B shares one 1G cable between its normal traffic and its Ceph traffic. The hypervisors and GPU worker A each get a dedicated Ceph link.</figcaption>
+</figure>
