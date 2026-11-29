@@ -10,20 +10,27 @@
     }
   }
 
-  // Theme toggle (HUD <-> plain)
-  var toggle = document.getElementById("theme-toggle");
-  function setPlain(on) {
-    body.classList.toggle("plain", on);
-    if (toggle) {
-      toggle.textContent = on ? "HUD mode" : "Plain mode";
-      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+  // Theme switcher: HUD (default, no class), Plain, Clanker.
+  // The inline script at the top of <body> applies the saved theme before
+  // first paint; this keeps the buttons in sync and handles clicks.
+  var THEMES = ["hud", "plain", "clanker"];
+  var themeButtons = document.querySelectorAll(".theme-switch button[data-theme]");
+  function setTheme(name) {
+    if (THEMES.indexOf(name) < 0) name = "hud";
+    for (var i = 0; i < THEMES.length; i++) {
+      body.classList.toggle("theme-" + THEMES[i], THEMES[i] === name && name !== "hud");
     }
-    store("plain", on ? "1" : "0");
+    for (var j = 0; j < themeButtons.length; j++) {
+      var b = themeButtons[j];
+      b.setAttribute("aria-pressed", b.getAttribute("data-theme") === name ? "true" : "false");
+    }
+    store("theme", name);
   }
-  setPlain(store("plain") === "1");
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      setPlain(!body.classList.contains("plain"));
+  // Older visits stored plain mode as plain=1.
+  setTheme(store("theme") || (store("plain") === "1" ? "plain" : "hud"));
+  for (var k = 0; k < themeButtons.length; k++) {
+    themeButtons[k].addEventListener("click", function () {
+      setTheme(this.getAttribute("data-theme"));
     });
   }
 

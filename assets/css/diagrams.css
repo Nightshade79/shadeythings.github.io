@@ -66,7 +66,7 @@
 .diagram .d-swatch { stroke-linecap: butt; }
 
 /* Plain mode */
-body.plain .diagram {
+body.theme-plain .diagram {
   --d-bg: #f6f8fa;
   --d-band: rgba(10, 88, 202, 0.05);
   --d-band-line: rgba(10, 88, 202, 0.35);
@@ -79,4 +79,22 @@ body.plain .diagram {
   --d-warn: #8a6d00;
   --d-bad: #b02a37;
 }
-body.plain .diagram svg { border: 1px solid #d0d7de; }
+body.theme-plain .diagram svg { border: 1px solid #d0d7de; }
+
+/* Clanker theme */
+body.theme-clanker .diagram {
+  --d-bg: rgba(2, 6, 23, 0.78);
+  --d-band: rgba(139, 92, 246, 0.06);
+  --d-band-line: rgba(167, 139, 250, 0.4);
+  --d-node: #1e293b;
+  --d-node-line: #6366f1;
+  --d-ink: #e2e8f0;
+  --d-dim: #94a3b8;
+  --d-accent: #818cf8;
+  --d-ok: #34d399;
+  --d-warn: #fbbf24;
+  --d-bad: #fb7185;
+  margin-left: 24px;
+  margin-right: 24px;
+}
+body.theme-clanker .diagram svg { border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }

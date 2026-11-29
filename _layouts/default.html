@@ -10,6 +10,8 @@
   {% feed_meta %}
 </head>
 <body>
+  {%- comment -%} Apply the saved theme before anything paints. main.js owns the switcher. {%- endcomment %}
+  <script>try{var t=localStorage.getItem("theme")||(localStorage.getItem("plain")==="1"?"plain":"");if(t==="plain"||t==="clanker")document.body.classList.add("theme-"+t)}catch(e){}</script>
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="top">
@@ -20,7 +22,11 @@
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ '/hardware/' | relative_url }}">Hardware</a>
         <a href="{{ '/feed.xml' | relative_url }}">Subscribe</a>
-        <button id="theme-toggle" type="button" aria-pressed="false">Plain mode</button>
+        <span class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme="hud" aria-pressed="true">HUD</button>
+          <button type="button" data-theme="plain" aria-pressed="false">Plain</button>
+          <button type="button" data-theme="clanker" aria-pressed="false">Clanker</button>
+        </span>
       </nav>
     </header>
 
