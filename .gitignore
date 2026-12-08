@@ -11,9 +11,10 @@ vendor/
 # generated bundles of this site, never publish these
 *.zip
 
-# local agent worktrees and unpublished drafts
+# local agent worktrees, unpublished drafts and the new-post template
 .claude/
 _drafts/
+_templates/
 
 # scanner config and output: describes what is hidden, never publish
 .gitleaks.toml
